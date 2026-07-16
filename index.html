@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luke Jerro Detailing — Mobile Auto Detailing, Chantilly VA</title>
+<meta name="description" content="Premium mobile car detailing in Chantilly, VA. Full detail, interior, and exterior packages for cars, SUVs, and trucks. Book online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0a0d;
+    --bg-alt: #0f1015;
+    --surface: #16171d;
+    --surface-2: #1c1e26;
+    --line: #2a2c36;
+    --blue: #2f6fed;
+    --blue-bright: #4d8bff;
+    --ice: #7dd3fc;
+    --text: #f4f5f7;
+    --muted: #9a9ba8;
+    --muted-2: #6c6d7a;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{display:block; max-width:100%;}
+
+  .display{font-family:'Archivo Black', sans-serif; letter-spacing:-0.01em; text-transform:uppercase;}
+  .mono{font-family:'Space Grotesk', sans-serif;}
+
+  :focus-visible{outline:2px solid var(--ice); outline-offset:3px;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(10,10,13,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{border-bottom-color:var(--line);}
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1180px; margin:0 auto;
+  }
+  .brand{
+    font-family:'Archivo Black', sans-serif;
+    font-size:16px; letter-spacing:0.02em; text-transform:uppercase;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{color:var(--blue-bright);}
+  .nav-links{display:flex; gap:32px; font-size:14px; font-weight:500; color:var(--muted);}
+  .nav-links a:hover{color:var(--text);}
+  .nav-cta{
+    background:var(--blue); color:#fff; padding:10px 20px; border-radius:2px;
+    font-size:13px; font-weight:600; letter-spacing:0.03em; text-transform:uppercase;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:var(--blue-bright); transform:translateY(-1px);}
+  .nav-toggle{display:none; background:none; border:none; color:var(--text); font-size:24px; cursor:pointer;}
+
+  @media (max-width:820px){
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0; bottom:0;
+      background:var(--bg); flex-direction:column; gap:0;
+      padding:12px 24px; transform:translateX(100%);
+      transition:transform .3s ease; z-index:99;
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{padding:16px 0; border-bottom:1px solid var(--line); font-size:16px; color:var(--text);}
+    .nav-toggle{display:block;}
+    .nav-cta{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding:120px 0 80px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      linear-gradient(115deg, rgba(10,10,13,0.97) 0%, rgba(10,10,13,0.88) 32%, rgba(10,10,13,0.45) 55%, rgba(10,10,13,0.75) 100%),
+      url('images/truck-front.jpg') center 30% / cover no-repeat;
+    z-index:-2;
+  }
+  .hero::after{
+    content:'';
+    position:absolute; top:0; right:-10%; bottom:0; width:60%;
+    background:var(--blue);
+    clip-path:polygon(30% 0, 34% 0, 4% 100%, 0% 100%);
+    opacity:0.9;
+    z-index:-1;
+  }
+  .hero-inner{max-width:640px;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif; font-size:13px; font-weight:600;
+    color:var(--ice); text-transform:uppercase; letter-spacing:0.14em;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:''; width:28px; height:1px; background:var(--ice);}
+  .hero h1{
+    font-size:clamp(42px, 6.2vw, 76px);
+    line-height:0.98;
+    margin-bottom:22px;
+  }
+  .hero h1 .line2{color:var(--blue-bright);}
+  .hero p{
+    font-size:18px; color:var(--muted); max-width:480px; margin-bottom:36px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 28px; border-radius:2px; font-size:14px; font-weight:600;
+    letter-spacing:0.03em; text-transform:uppercase; cursor:pointer; border:1px solid transparent;
+    transition:all .2s ease;
+  }
+  .btn-primary{background:var(--blue); color:#fff;}
+  .btn-primary:hover{background:var(--blue-bright); transform:translateY(-2px); box-shadow:0 8px 24px rgba(47,111,237,0.35);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--muted); background:rgba(255,255,255,0.03);}
+
+  .hero-stats{display:flex; gap:40px; flex-wrap:wrap;}
+  .stat .num{font-family:'Space Grotesk', sans-serif; font-size:30px; font-weight:700; color:var(--text);}
+  .stat .label{font-size:12px; color:var(--muted-2); text-transform:uppercase; letter-spacing:0.08em; margin-top:2px;}
+
+  /* ---------- SECTION BASE ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:600px; margin-bottom:64px;}
+  .kicker{
+    font-family:'Space Grotesk', sans-serif; font-size:13px; font-weight:600; color:var(--blue-bright);
+    text-transform:uppercase; letter-spacing:0.14em; margin-bottom:14px; display:block;
+  }
+  .section-head h2{font-size:clamp(30px,4vw,44px); line-height:1.05;}
+  .section-head p{color:var(--muted); margin-top:18px; font-size:16px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:280px 1fr; gap:56px; align-items:start;}
+  .about-photo{
+    position:relative; border:1px solid var(--line); border-radius:2px; overflow:hidden;
+    aspect-ratio:4/3.6;
+  }
+  .about-photo img{width:100%; height:100%; object-fit:cover;}
+  .about-photo::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 60%, rgba(10,10,13,0.5));
+  }
+  .about-text p{color:var(--muted); font-size:17px; margin-bottom:18px; max-width:560px;}
+  .about-text strong{color:var(--text);}
+  .about-badges{display:flex; gap:28px; flex-wrap:wrap; margin-top:32px;}
+  .badge{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted); font-weight:500;}
+  .badge .ico{width:8px; height:8px; background:var(--blue-bright); border-radius:50%; flex-shrink:0;}
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .about-photo{max-width:240px;}
+  }
+
+  /* ---------- SERVICES ---------- */
+  .toggle-row{display:flex; align-items:center; gap:14px; margin-bottom:48px;}
+  .toggle{
+    display:inline-flex; background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:4px;
+  }
+  .toggle button{
+    background:none; border:none; color:var(--muted); font-family:'Space Grotesk',sans-serif;
+    font-size:13px; font-weight:600; padding:9px 20px; border-radius:2px; cursor:pointer;
+    text-transform:uppercase; letter-spacing:0.04em; transition:all .2s ease;
+  }
+  .toggle button.active{background:var(--blue); color:#fff;}
+
+  .plans{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;}
+  .plan{
+    background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:36px 28px;
+    display:flex; flex-direction:column; position:relative;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .plan:hover{transform:translateY(-6px); border-color:var(--blue);}
+  .plan.popular{border-color:var(--blue);}
+  .plan-tag{
+    position:absolute; top:-13px; left:28px; background:var(--blue); color:#fff;
+    font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    padding:5px 12px; border-radius:2px;
+  }
+  .plan-name{font-family:'Space Grotesk',sans-serif; font-size:20px; font-weight:700; margin-bottom:6px;}
+  .plan-sub{font-size:13px; color:var(--muted-2); margin-bottom:24px;}
+  .plan-price{font-family:'Space Grotesk',sans-serif; font-size:42px; font-weight:700; margin-bottom:2px;}
+  .plan-price span{font-size:15px; color:var(--muted); font-weight:500;}
+  .plan-vehicle{font-size:12px; color:var(--muted-2); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:26px;}
+  .plan-list{list-style:none; margin-bottom:32px; flex-grow:1;}
+  .plan-list li{
+    font-size:14px; color:var(--muted); padding:9px 0; border-top:1px solid var(--line);
+    display:flex; align-items:flex-start; gap:10px;
+  }
+  .plan-list li:first-child{border-top:none;}
+  .plan-list li::before{content:'—'; color:var(--blue-bright); flex-shrink:0;}
+  .plan .btn{width:100%; justify-content:center;}
+
+  @media (max-width:900px){.plans{grid-template-columns:1fr;}}
+
+  .note{font-size:13px; color:var(--muted-2); margin-top:28px; font-style:italic;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(6, 1fr); grid-auto-rows:150px; gap:12px;
+  }
+  .g-item{
+    position:relative; overflow:hidden; border-radius:2px; border:1px solid var(--line);
+  }
+  .g-item img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease, filter .5s ease;}
+  .g-item:hover img{transform:scale(1.06);}
+  .g1{grid-column:span 3; grid-row:span 2;}
+  .g2{grid-column:span 3; grid-row:span 3;}
+  .g3{grid-column:span 3; grid-row:span 2;}
+  .g4{grid-column:span 3; grid-row:span 2;}
+  .g5{grid-column:span 3; grid-row:span 3;}
+
+  @media (max-width:820px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:180px;}
+    .g1,.g2,.g3,.g4,.g5{grid-column:span 1; grid-row:span 2;}
+  }
+
+  /* ---------- BOOKING ---------- */
+  .booking-grid{display:grid; grid-template-columns:1fr 1.3fr; gap:56px; align-items:start;}
+  .booking-info h3{font-family:'Space Grotesk',sans-serif; font-size:22px; margin-bottom:16px;}
+  .booking-info p{color:var(--muted); margin-bottom:28px; font-size:15px;}
+  .contact-line{display:flex; align-items:center; gap:14px; padding:16px 0; border-top:1px solid var(--line);}
+  .contact-line:last-child{border-bottom:1px solid var(--line);}
+  .contact-line .k{font-size:12px; color:var(--muted-2); text-transform:uppercase; letter-spacing:0.08em; width:90px; flex-shrink:0;}
+  .contact-line a, .contact-line span.v{font-size:15px; font-weight:500;}
+  .contact-line a:hover{color:var(--blue-bright);}
+
+  .calendly-shell{
+    background:var(--surface); border:1px solid var(--line); border-radius:3px;
+    min-height:640px; display:flex; align-items:center; justify-content:center; text-align:center;
+    padding:40px;
+  }
+  .calendly-placeholder .mono{color:var(--ice); font-size:13px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:14px; display:block;}
+  .calendly-placeholder p{color:var(--muted); font-size:14px; max-width:360px; margin:0 auto 20px;}
+  .calendly-placeholder code{
+    display:block; background:var(--bg); border:1px solid var(--line); padding:12px 16px;
+    font-size:12px; color:var(--muted); border-radius:2px; text-align:left; overflow-x:auto;
+  }
+
+  @media (max-width:900px){.booking-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:48px 0; border-top:1px solid var(--line);}
+  .footer-row{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .footer-row .brand{font-size:14px;}
+  footer .fine{font-size:12px; color:var(--muted-2);}
+
+  ::selection{background:var(--blue); color:#fff;}
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">Luke Jerro<span class="dot">•</span>Detailing</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#gallery">Work</a>
+      <a href="#about">About</a>
+      <a href="#book">Contact</a>
+    </div>
+    <a href="#book" class="nav-cta">Book Now</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Mobile Detailing · Chantilly, VA</span>
+      <h1 class="display">Your car,<br><span class="line2">detailed right.</span></h1>
+      <p>Hand-washed, hand-finished. I come to you with everything needed to bring your car, SUV, or truck back to showroom condition — no drop-off required.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn btn-primary">Book a Detail</a>
+        <a href="#services" class="btn btn-ghost">See Pricing</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">3</div><div class="label">Package Tiers</div></div>
+        <div class="stat"><div class="num">100%</div><div class="label">Satisfaction</div></div>
+        <div class="stat"><div class="num">571</div><div class="label">Local & Mobile</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img src="images/headshot.jpg" alt="Luke, owner of Luke Jerro Detailing" loading="lazy">
+      </div>
+      <div class="about-text">
+        <span class="kicker">Who's Behind the Buffer</span>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin-bottom:20px;">Hi, I'm Luke.</h2>
+        <p>I'm 18, just graduated high school, and I'm headed to <strong>UVA</strong> this fall. I started this business because I'm genuinely passionate about cars and take pride in every detail — literally.</p>
+        <p>Every job is done by hand, on your schedule, at your driveway. <strong>Free transportation is available within a local radius</strong> if you'd rather I take the car to you.</p>
+        <div class="about-badges">
+          <div class="badge"><span class="ico"></span>Quality guaranteed</div>
+          <div class="badge"><span class="ico"></span>Reliable &amp; professional</div>
+          <div class="badge"><span class="ico"></span>Attention to detail</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Choose Your Service</span>
+        <h2>Three packages.<br>Every detail covered.</h2>
+        <p>Pricing shown for cars &amp; sedans. Toggle to see SUV &amp; truck rates — larger vehicles take more time and product, so pricing adjusts accordingly.</p>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle" role="tablist" aria-label="Vehicle size">
+          <button class="active" id="tabCar" onclick="setVehicle('car')">Car / Sedan</button>
+          <button id="tabSuv" onclick="setVehicle('suv')">SUV / Truck</button>
+        </div>
+      </div>
+
+      <div class="plans">
+
+        <div class="plan popular">
+          <span class="plan-tag">Most Popular</span>
+          <div class="plan-name">Full Detail</div>
+          <div class="plan-sub">Inside + outside — the works</div>
+          <div class="plan-price"><span class="price-val" data-car="250" data-suv="300">$250</span></div>
+          <div class="plan-vehicle" data-label>Car / Sedan</div>
+          <ul class="plan-list">
+            <li>Hand wash &amp; wheel clean</li>
+            <li>Window cleaning, in &amp; out</li>
+            <li>Wax + buff</li>
+            <li>Tire shine &amp; door jambs</li>
+            <li>Trim restoration &amp; shine</li>
+            <li>Full vacuum</li>
+            <li>Leather / upholstery cleaning</li>
+            <li>Dash &amp; console detail</li>
+            <li>Carpet shampoo</li>
+            <li>Odor treatment</li>
+            <li>Trash removal &amp; surface protection</li>
+          </ul>
+          <a href="#book" class="btn btn-primary">Book Full Detail</a>
+        </div>
+
+        <div class="plan">
+          <div class="plan-name">Interior Only</div>
+          <div class="plan-sub">Deep clean where you sit</div>
+          <div class="plan-price"><span class="price-val" data-car="125" data-suv="150">$125</span></div>
+          <div class="plan-vehicle" data-label>Car / Sedan</div>
+          <ul class="plan-list">
+            <li>Full vacuum</li>
+            <li>Leather / upholstery cleaning</li>
+            <li>Dash &amp; console detail</li>
+            <li>Window cleaning</li>
+            <li>Door panels</li>
+            <li>Carpet shampoo</li>
+            <li>Odor treatment</li>
+            <li>Surface protection</li>
+            <li>Trash removal</li>
+          </ul>
+          <a href="#book" class="btn btn-ghost">Book Interior</a>
+        </div>
+
+        <div class="plan">
+          <div class="plan-name">Exterior Only</div>
+          <div class="plan-sub">Showroom shine, outside</div>
+          <div class="plan-price"><span class="price-val" data-car="125" data-suv="150">$125</span></div>
+          <div class="plan-vehicle" data-label>Car / Sedan</div>
+          <ul class="plan-list">
+            <li>Hand wash &amp; wheel clean</li>
+            <li>Tire shine</li>
+            <li>Window cleaning</li>
+            <li>Wax + buff</li>
+            <li>Trim restoration &amp; shine</li>
+            <li>Door jambs</li>
+          </ul>
+          <a href="#book" class="btn btn-ghost">Book Exterior</a>
+        </div>
+
+      </div>
+      <p class="note">* Prices may vary depending on size and condition of vehicle.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Recent Work</span>
+        <h2>See the finish.</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item g1"><img src="images/truck-front.jpg" alt="Detailed black Chevrolet Colorado ZR2 truck, exterior front" loading="lazy"></div>
+        <div class="g-item g2"><img src="images/interior-front.jpg" alt="Clean detailed truck interior, front seats and dash" loading="lazy"></div>
+        <div class="g-item g3"><img src="images/truck-rear.jpg" alt="Detailed black truck, rear three-quarter view" loading="lazy"></div>
+        <div class="g-item g4"><img src="images/suv-side.jpg" alt="Detailed SUV, side profile" loading="lazy"></div>
+        <div class="g-item g5"><img src="images/interior-rear.jpg" alt="Clean detailed rear seats of truck interior" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="book">
+    <div class="wrap booking-grid">
+      <div class="booking-info">
+        <span class="kicker">Get In Touch</span>
+        <h3>Book your detail.</h3>
+        <p>Pick a time that works below, or reach out directly. Serving Chantilly and the surrounding area — mobile, at your driveway.</p>
+        <div class="contact-line">
+          <span class="k">Phone</span>
+          <a href="tel:+15713286311">(571) 328-6311</a>
+        </div>
+        <div class="contact-line">
+          <span class="k">Text</span>
+          <a href="sms:+15713286311">Text to schedule</a>
+        </div>
+        <div class="contact-line">
+          <span class="k">Area</span>
+          <span class="v">Chantilly, VA &amp; nearby</span>
+        </div>
+      </div>
+
+      <div class="calendly-shell">
+        <!--
+          To go live: sign up free at calendly.com, set your availability,
+          then replace this whole .calendly-shell div with:
+
+          <div class="calendly-inline-widget" data-url="https://calendly.com/YOUR-LINK"
+               style="min-width:320px;height:640px;"></div>
+          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js"></script>
+        -->
+        <div class="calendly-placeholder">
+          <span class="mono">Booking Widget</span>
+          <p>Your Calendly scheduler will embed here once connected. Swap the placeholder in <code style="display:inline">index.html</code> for your live embed code — details in the code comment.</p>
+          <a href="tel:+15713286311" class="btn btn-primary">Call to Book Instead</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="brand">Luke Jerro<span class="dot">•</span>Detailing</span>
+    <span class="fine">© 2026 Luke Jerro Detailing. Mobile service, Chantilly VA.</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  function setVehicle(type){
+    document.getElementById('tabCar').classList.toggle('active', type === 'car');
+    document.getElementById('tabSuv').classList.toggle('active', type === 'suv');
+    document.querySelectorAll('.price-val').forEach(el => {
+      el.textContent = '$' + el.dataset[type];
+    });
+    document.querySelectorAll('[data-label]').forEach(el => {
+      el.textContent = type === 'car' ? 'Car / Sedan' : 'SUV / Truck';
+    });
+  }
+</script>
+
+</body>
+</html>
